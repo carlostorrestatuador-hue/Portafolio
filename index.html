@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Torres Tattoo | Arte Clásico en Piel</title>
+    <!-- Carga de Tailwind CSS y fuentes adicionales -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuración de color y fuente para Tailwind (Paleta Cinematográfica) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'base': '#0A0A0A',      // Negro profundo (Base Principal)
+                        'grafito': '#1E1E1E',   // Gris grafito (Bloques/Cards)
+                        'acento': '#00E0C7',    // Turquesa Neón (Acento Activo)
+                        'texto': '#EDEDED',     // Blanco Humo (Textos)
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'], // Texto base (limpia, moderna)
+                        serif: ['Playfair Display', 'serif'], // Titulares (elegante, dramática)
+                    },
+                    boxShadow: {
+                        neon: '0 0 30px rgba(0, 224, 199, 0.45)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos base y scroll */
+        body {
+            background-color: #0A0A0A;
+            color: #EDEDED;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+        }
+
+        /* Hero Section - Busto de Mármol Animado (Simulación con placeholder) */
+        .hero-section {
+            background-image: url('https://placehold.co/1920x1080/1E1E1E/00E0C7?text=CARLOS+TORRES+TATTOO'); /* Simula textura de mármol/escultura */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Estilo de título - Turquesa Subrayado */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            padding-bottom: 0.75rem;
+            font-family: 'Playfair Display', serif;
+            color: #00E0C7;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px; /* Ancho elegante */
+            height: 3px;
+            background-color: #EDEDED;
+        }
+        
+        /* === ESTILOS CALENDARIO INTERACTIVO === */
+        .calendar-day {
+            aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+            border:1px solid #1E1E1E; cursor:pointer; border-radius:8px;
+            transition:all .3s ease; background-color:#141414;
+            font-size: 1rem;
+        }
+        .calendar-day:hover:not(.disabled) { background-color:#00E0C71A; }
+        .calendar-day.selected {
+            border-color:#00E0C7; background-color:#00E0C720; color:#00E0C7;
+            box-shadow:0 0 15px rgba(0,224,199,0.4);
+            font-weight: 700;
+        }
+        .calendar-day.disabled {
+            color: #1E1E1E;
+            cursor: not-allowed;
+            background-color: #0A0A0A;
+            border-color: #0A0A0A;
+        }
+        /* Estilos para ítems de galería (reutilizado para portafolio y flash) */
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 15px rgba(0, 224, 199, 0.05);
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 224, 199, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR (Simple para Navegación Móvil) -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-base/80 backdrop-blur-sm p-4 text-center border-b border-grafito/50">
+        <div class="container mx-auto flex justify-center space-x-4 overflow-x-auto text-xs sm:text-sm font-semibold uppercase">
+            <a href="#home" class="text-acento hover:text-texto transition whitespace-nowrap">Home</a>
+            <a href="#portafolio" class="text-texto hover:text-acento transition whitespace-nowrap">Portafolio</a>
+            <a href="#disenos-flash" class="text-texto hover:text-acento transition whitespace-nowrap">Disponibles</a> <!-- NUEVO -->
+            <a href="#proceso" class="text-texto hover:text-acento transition whitespace-nowrap">Proceso</a>
+            <a href="#agenda" class="text-texto hover:text-acento transition whitespace-nowrap">Agenda</a>
+            <a href="#artista" class="text-texto hover:text-acento transition whitespace-nowrap">Artista</a>
+            <a href="#ubicaciones" class="text-texto hover:text-acento transition whitespace-nowrap">Ubicación</a> <!-- NUEVO -->
+            <a href="#tienda" class="text-texto hover:text-acento transition whitespace-nowrap">Tienda</a>
+        </div>
+    </nav>
+    
+    <!-- 1. HOME / HERO (Cinematográfico) -->
+    <section id="home" class="hero-section flex items-center justify-center text-center">
+        <div class="absolute inset-0 bg-base/50"></div>
+        <div class="relative z-20 p-6 md:p-12 bg-base/50 rounded-xl shadow-2xl max-w-3xl">
+            <!-- Logo Tipográfico Centrado -->
+            <h1 class="text-6xl sm:text-8xl font-serif text-texto tracking-widest font-bold mb-4 italic">
+                C T
+            </h1>
+            <h2 class="text-2xl sm:text-4xl font-serif text-acento italic mb-8">
+                “El arte clásico reinterpretado en piel”
+            </h2>
+            
+            <!-- CTA Doble Flotante Turquesa -->
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#portafolio" class="bg-acento text-base font-bold py-4 px-10 rounded-full shadow-lg hover:shadow-acento/50 transition duration-300 uppercase transform hover:scale-105">
+                    Ver Portafolio
+                </a>
+                <a href="#agenda" class="border-2 border-acento text-acento font-bold py-4 px-10 rounded-full hover:bg-acento/10 transition duration-300 uppercase transform hover:scale-105">
+                    Agendar Tatuaje
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. PORTAFOLIO (Galería Modular con Filtros) -->
+    <section id="portafolio" class="py-20 bg-base">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-texto mx-auto">Portafolio Modular</h2>
+                <p class="text-lg text-texto/70 font-body">Diseños permanentes con enfoque en técnica y narrativa visual.</p>
+            </div>
+            
+            <!-- Filtros (Simulación de Interactividad) -->
+            <div class="flex justify-start sm:justify-center space-x-4 mb-10 overflow-x-auto pb-4">
+                <button class="filter-btn bg-acento text-base px-5 py-2 rounded-full font-semibold hover:opacity-80 transition whitespace-nowrap">Todos</button>
+                <button class="filter-btn bg-grafito text-texto px-5 py-2 rounded-full font-semibold hover:bg-acento/20 transition border border-grafito whitespace-nowrap">Fineline</button>
+                <button class="filter-btn bg-grafito text-texto px-5 py-2 rounded-full font-semibold hover:bg-acento/20 transition border border-grafito whitespace-nowrap">Blackwork</button>
+                <button class="filter-btn bg-grafito text-texto px-5 py-2 rounded-full font-semibold hover:bg-acento/20 transition border border-grafito whitespace-nowrap">Microrealismo</button>
+            </div>
+
+            <!-- Galería de Trabajos (Se apila en móvil - grid-cols-1) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- IMPORTANTE: Usa aquí URLs de imágenes que tú hayas subido a un hosting público. -->
+                <!-- No uses enlaces directos de Instagram, ya que no se mostrarán debido a la seguridad CORS. -->
+
+                <!-- ITEM DE EJEMPLO 1 -->
+                <div class="gallery-item rounded-xl shadow-lg bg-grafito">
+                    <img src="https://placehold.co/600x600/1A1A1A/EDEDED?text=Fineline"
+                         alt="Tatuaje Fineline elegante"
+                         class="w-full h-auto object-cover rounded-t-xl"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x600/1A1A1A/EDEDED?text=Error';">
+                    <div class="p-4">
+                        <h3 class="text-acento font-semibold text-xl font-serif">Ángel Clásico</h3>
+                        <p class="text-sm text-texto/60">Microrealismo en brazo. (Ver ficha)</p>
+                    </div>
+                </div>
+
+                <!-- ITEM DE EJEMPLO 2 -->
+                <div class="gallery-item rounded-xl shadow-lg bg-grafito">
+                    <img src="https://placehold.co/600x600/1A1A1A/EDEDED?text=Blackwork"
+                         alt="Tatuaje Blackwork abstracto"
+                         class="w-full h-auto object-cover rounded-t-xl"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x600/1A1A1A/EDEDED?text=Error';">
+                    <div class="p-4">
+                        <h3 class="text-acento font-semibold text-xl font-serif">Floral Oscuro</h3>
+                        <p class="text-sm text-texto/60">Blackwork en espalda. (Ver ficha)</p>
+                    </div>
+                </div>
+
+                <!-- ITEM DE EJEMPLO 3 -->
+                <div class="gallery-item rounded-xl shadow-lg bg-grafito">
+                    <img src="https://placehold.co/600x600/1A1A1A/EDEDED?text=Lettering"
+                         alt="Tatuaje Lettering personalizado"
+                         class="w-full h-auto object-cover rounded-t-xl"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x600/1A1A1A/EDEDED?text=Error';">
+                    <div class="p-4">
+                        <h3 class="text-acento font-semibold text-xl font-serif">Frase Editorial</h3>
+                        <p class="text-sm text-texto/60">Lettering personalizado en costilla. (Ver ficha)</p>
+                    </div>
+                </div>
+                
+                <!-- ITEM DE EJEMPLO 4 -->
+                <div class="gallery-item rounded-xl shadow-lg bg-grafito">
+                    <img src="https://placehold.co/600x600/1A1A1A/EDEDED?text=Geometria"
+                         alt="Tatuaje geométrico abstracto"
+                         class="w-full h-auto object-cover rounded-t-xl"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x600/1A1A1A/EDEDED?text=Error';">
+                    <div class="p-4">
+                        <h3 class="text-acento font-semibold text-xl font-serif">Patrón Sagrado</h3>
+                        <p class="text-sm text-texto/60">Geometría en hombro. (Ver ficha)</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- 2.5 DISEÑOS DISPONIBLES / FLASH -->
+    <section id="disenos-flash" class="py-20 bg-grafito border-y border-base">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-texto mx-auto">Diseños Disponibles (Flash)</h2>
+                <p class="text-lg text-texto/70 font-body">Piezas únicas, prediseñadas y listas para tatuar. ¡Disponibilidad inmediata!</p>
+            </div>
+
+            <!-- Grid de Diseños Flash -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+
+                <!-- FLASH ITEM 1 -->
+                <div class="gallery-item rounded-xl shadow-lg bg-base">
+                    <img src="https://placehold.co/400x400/0A0A0A/00E0C7?text=FLASH+1"
+                         alt="Diseño Flash disponible - Mariposa"
+                         class="w-full h-auto object-cover rounded-t-xl"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/0A0A0A/00E0C7?text=Error';">
+                    <div class="p-3 md:p-4">
+                        <h3 class="text-acento font-semibold text-lg font-serif">Mariposa Neón</h3>
+                        <p class="text-sm text-texto/60">Precio: $150K - Blackwork.</p>
+                        <a href="#agenda" class="mt-2 inline-block text-xs bg-acento/20 text-acento px-3 py-1 rounded-full hover:bg-acento/30 transition">Reservar</a>
+                    </div>
+                </div>
+
+                <!-- FLASH ITEM 2 -->
+                <div class="gallery-item rounded-xl shadow-lg bg-base">
+                    <img src="https://placehold.co/400x400/0A0A0A/00E0C7?text=FLASH+2"
+                         alt="Diseño Flash disponible - Espada"
+                         class="w-full h-auto object-cover rounded-t-xl"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/0A0A0A/00E0C7?text=Error';">
+                    <div class="p-3 md:p-4">
+                        <h3 class="text-acento font-semibold text-lg font-serif">Espada de Fineline</h3>
+                        <p class="text-sm text-texto/60">Precio: $90K - Fineline.</p>
+                        <a href="#agenda" class="mt-2 inline-block text-xs bg-acento/20 text-acento px-3 py-1 rounded-full hover:bg-acento/30 transition">Reservar</a>
+                    </div>
+                </div>
+
+                <!-- FLASH ITEM 3 -->
+                <div class="gallery-item rounded-xl shadow-lg bg-base">
+                    <img src="https://placehold.co/400x400/0A0A0A/00E0C7?text=FLASH+3"
+                         alt="Diseño Flash disponible - Ojo"
+                         class="w-full h-auto object-cover rounded-t-xl"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/0A0A0A/00E0C7?text=Error';">
+                    <div class="p-3 md:p-4">
+                        <h3 class="text-acento font-semibold text-lg font-serif">Ojo Geométrico</h3>
+                        <p class="text-sm text-texto/60">Precio: $220K - Microrealismo.</p>
+                        <a href="#agenda" class="mt-2 inline-block text-xs bg-acento/20 text-acento px-3 py-1 rounded-full hover:bg-acento/30 transition">Reservar</a>
+                    </div>
+                </div>
+                
+                <!-- FLASH ITEM 4 -->
+                <div class="gallery-item rounded-xl shadow-lg bg-base">
+                    <img src="https://placehold.co/400x400/0A0A0A/00E0C7?text=FLASH+4"
+                         alt="Diseño Flash disponible - Luna"
+                         class="w-full h-auto object-cover rounded-t-xl"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x400/0A0A0A/00E0C7?text=Error';">
+                    <div class="p-3 md:p-4">
+                        <h3 class="text-acento font-semibold text-lg font-serif">Fases Lunares</h3>
+                        <p class="text-sm text-texto/60">Precio: $180K - Fineline.</p>
+                        <a href="#agenda" class="mt-2 inline-block text-xs bg-acento/20 text-acento px-3 py-1 rounded-full hover:bg-acento/30 transition">Reservar</a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PROCESO (Línea de Tiempo Interactiva - Simulación) -->
+    <section id="proceso" class="py-20 bg-base">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-12">
+                <h2 class="section-title text-texto mx-auto">Proceso Creativo</h2>
+                <p class="text-lg text-texto/70 font-body">Manifiesto artístico: del concepto a la curación. Cuidado y precisión en cada fase.</p>
+            </div>
+            
+            <!-- Línea de Tiempo Simbólica -->
+            <ol class="relative border-s border-acento/50 ml-4 md:ml-0">                  
+                <li class="mb-10 ms-6">
+                    <span class="absolute flex items-center justify-center w-6 h-6 bg-acento rounded-full -start-3 ring-8 ring-grafito/70">1</span>
+                    <h3 class="flex items-center mb-1 text-xl sm:text-2xl font-serif font-bold text-texto">Boceto y Concepto <span class="bg-acento/20 text-acento text-sm font-medium me-2 px-2.5 py-0.5 rounded ml-3">INICIO</span></h3>
+                    <p class="mb-4 text-texto/80 font-body">Trabajamos juntos para definir la narrativa y la composición. Este es el alma del diseño, donde la idea se vuelve visual.</p>
+                </li>
+                <li class="mb-10 ms-6">
+                    <span class="absolute flex items-center justify-center w-6 h-6 bg-acento rounded-full -start-3 ring-8 ring-grafito/70">2</span>
+                    <h3 class="mb-1 text-xl sm:text-2xl font-serif font-bold text-texto">Preparación y Stencil</h3>
+                    <p class="text-texto/80 font-body">El lienzo se prepara bajo el más estricto protocolo de higiene. El stencil se aplica con máxima precisión para garantizar la simetría y el encuadre perfecto.</p>
+                </li>
+                <li class="mb-10 ms-6">
+                    <span class="absolute flex items-center justify-center w-6 h-6 bg-acento rounded-full -start-3 ring-8 ring-grafito/70">3</span>
+                    <h3 class="mb-1 text-xl sm:text-2xl font-serif font-bold text-texto">Tatuado y Detalle</h3>
+                    <p class="text-texto/80 font-body">Líneas, sombras y texturas. Se aplica la tinta con una mano experta, enfocados en la durabilidad del pigmento y la delicadeza en la piel.</p>
+                </li>
+                <li class="ms-6">
+                    <span class="absolute flex items-center justify-center w-6 h-6 bg-acento rounded-full -start-3 ring-8 ring-grafito/70">4</span>
+                    <h3 class="mb-1 text-xl sm:text-2xl font-serif font-bold text-texto">Post-cuidado y Curación</h3>
+                    <p class="text-texto/80 font-body">Tu pieza está lista. Te proporciono una guía completa de cuidado y estoy disponible para seguimiento. El arte requiere atención post-sesión.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 4. AGENDA (INTERACTIVA CON CALENDARIO) -->
+    <section id="agenda" class="py-20 bg-grafito border-y border-base">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="section-title text-texto mx-auto">Agenda Interactiva</h2>
+            <p class="text-center text-lg text-texto/70 font-body mb-8">1. Selecciona el día y la hora. 2. Describe tu idea.</p>
+
+            <div class="bg-grafito p-6 sm:p-8 rounded-xl shadow-xl border border-acento/20">
+                
+                <!-- CALENDARIO INTERACTIVO -->
+                <div class="bg-base p-6 rounded-xl border border-acento/20 shadow-neon/20 mb-8">
+                    <div id="calendar-header" class="flex justify-between items-center mb-6">
+                        <button id="prevMonth" class="px-3 py-1 text-acento hover:text-texto text-2xl transition">&lt;</button>
+                        <h3 id="calendarTitle" class="text-2xl font-serif text-acento font-bold"></h3>
+                        <button id="nextMonth" class="px-3 py-1 text-acento hover:text-texto text-2xl transition">&gt;</button>
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-2 mb-4 text-center font-semibold text-texto/70 text-sm">
+                        <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+                    </div>
+
+                    <div id="calendarGrid" class="grid grid-cols-7 gap-2 text-center text-texto">
+                        <!-- Días del calendario se renderizan aquí con JS -->
+                    </div>
+                </div>
+                
+                <!-- FORMULARIO DE DETALLES -->
+                <form id="form">
+                    <div id="submissionMessage" class="hidden text-center transition duration-500"></div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <input type="text" id="nombre" placeholder="Nombre completo" class="p-3 bg-base/50 text-texto rounded-lg border border-grafito focus:border-acento focus:ring-1 focus:ring-acento transition" required>
+                        <input type="email" id="email" placeholder="Email de contacto" class="p-3 bg-base/50 text-texto rounded-lg border border-grafito focus:border-acento focus:ring-1 focus:ring-acento transition" required>
+                        <input type="tel" id="phone" placeholder="WhatsApp (Ej: +57 300...)" class="p-3 bg-base/50 text-texto rounded-lg border border-grafito focus:border-acento focus:ring-1 focus:ring-acento transition" required>
+                        <input type="time" id="hora" class="p-3 bg-base/50 text-texto rounded-lg border border-grafito focus:border-acento focus:ring-1 focus:ring-acento transition" aria-label="Hora preferida" required>
+                        
+                        <div class="md:col-span-2">
+                             <select id="estiloSel" class="w-full p-3 bg-base/50 text-texto rounded-lg border border-grafito focus:border-acento focus:ring-1 focus:ring-acento transition">
+                                <option value="">Estilo de Tatuaje (Obligatorio)</option>
+                                <option value="Fineline">Fineline</option>
+                                <option value="Blackwork">Blackwork</option>
+                                <option value="Microrealismo">Microrealismo</option>
+                                <option value="Lettering">Lettering</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <textarea id="detalle" placeholder="Describe tu idea: Tema, tamaño aproximado (cm), y ubicación en el cuerpo (ej: 10cm, antebrazo)" rows="4" class="w-full p-3 bg-base/50 text-texto rounded-lg border border-grafito focus:border-acento focus:ring-1 focus:ring-acento transition" required></textarea>
+                    </div>
+
+                    <p class="text-sm text-texto/50 mb-4">La confirmación de cita será enviada a tu WhatsApp y Google Calendar.</p>
+
+                    <!-- Botón de Confirmación Visual Neón -->
+                    <button type="submit" class="w-full bg-acento text-base font-bold py-4 rounded-lg shadow-xl hover:bg-acento/90 transition duration-300 uppercase transform hover:scale-[1.01] shadow-acento/40">
+                        Enviar Solicitud
+                    </button>
+                    <!-- CTA Directo a WhatsApp -->
+                    <a id="waDirect" href="https://wa.me/[Tu Número con código de país]?text=Hola%2C%20quisiera%20agendar%20un%20tatuaje%20de..." target="_blank" class="block mt-4 text-center text-acento font-semibold hover:underline transition">
+                        O envíame un mensaje directo por WhatsApp
+                    </a>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SOBRE EL ARTISTA / FILOSOFÍA -->
+    <section id="artista" class="py-20 bg-base border-t border-grafito">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="section-title text-texto mx-auto">Sobre el Artista</h2>
+            
+            <!-- Stacks on mobile: Image then Text -->
+            <div class="grid md:grid-cols-3 gap-8 items-center">
+                <!-- Retrato Editorial (Placeholder) -->
+                <div class="md:col-span-1">
+                    <img src="https://placehold.co/400x450/0A0A0A/00E0C7?text=RETRATO+EDITORIAL" 
+                         alt="Retrato de Carlos Torres, Artista de Tatuajes"
+                         class="w-full h-auto object-cover rounded-lg border-2 border-acento/50 shadow-2xl shadow-acento/10"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x450/0A0A0A/00E0C7?text=Error+Carga';">
+                </div>
+
+                <!-- Bio y Filosofía -->
+                <div class="md:col-span-2">
+                    <p class="text-xl font-serif text-acento mb-4 italic">Carlos Torres Tattoo, Bogotá / Duitama</p>
+                    <p class="text-texto/80 mb-4 font-body">
+                        Desde hace una década, mi práctica se ha centrado en reinterpretar el arte clásico y la escultura en el lenguaje de la tinta. Mi filosofía se basa en la **permanencia ética**: cada pieza debe resistir el tiempo y contar una historia profunda.
+                    </p>
+                    <p class="text-texto/80 mb-6 font-body">
+                        Mi especialidad se encuentra en los estilos que exigen precisión (Fineline, Microrealismo). El estudio opera bajo citas exclusivas, garantizando un ambiente controlado y una experiencia personalizada y privada para cada cliente.
+                    </p>
+                    
+                    <!-- Enlaces Redes / Colaboraciones -->
+                    <div class="flex flex-wrap space-x-4">
+                        <a href="[Tu Enlace de Instagram]" target="_blank" class="text-texto font-semibold hover:text-acento transition whitespace-nowrap mb-2">Instagram (Trabajo)</a>
+                        <span class="text-acento hidden sm:inline">|</span>
+                        <a href="[Tu Enlace de Prensa]" target="_blank" class="text-texto font-semibold hover:text-acento transition whitespace-nowrap mb-2">Prensa / Colaboraciones</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5.5 UBICACIONES Y AGENDA PROXIMA -->
+    <section id="ubicaciones" class="py-20 bg-grafito border-y border-base">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="section-title text-texto mx-auto">Ubicaciones y Agenda Próxima</h2>
+            <p class="text-center text-lg text-texto/70 font-body mb-8">Trabajo por temporada en dos ciudades principales. Verifica dónde estaré disponible para tu cita.</p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Tarjeta de Ubicación 1: Bogotá -->
+                <div class="bg-base rounded-xl p-5 border border-acento/30 shadow-neon/10">
+                    <h3 class="font-serif text-2xl text-acento mb-2">Bogotá, Colombia</h3>
+                    <p class="text-texto/70 mb-3">**Estudio Principal.** Agenda abierta para la mayoría del año.</p>
+                    <div class="h-48 rounded-lg overflow-hidden bg-grafito border border-grafito/50">
+                        <!-- Mapa de Bogotá (Simulación) -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15906.918957448897!2d-74.07722718100511!3d4.654848149860471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4e13!4m0!3e0!5e0!3m2!1ses!2sco!4v1700000000000!5m2!1ses!2sco" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <p class="text-sm text-texto/60 mt-3">Dirección se confirma al agendar cita.</p>
+                </div>
+                
+                <!-- Tarjeta de Ubicación 2: Duitama -->
+                <div class="bg-base rounded-xl p-5 border border-acento/30 shadow-neon/10">
+                    <h3 class="font-serif text-2xl text-acento mb-2">Duitama, Boyacá</h3>
+                    <p class="text-texto/70 mb-3">**Estudio Temporal.** Próxima agenda: [FECHAS DE GIRA].</p>
+                    <div class="h-48 rounded-lg overflow-hidden bg-grafito border border-grafito/50">
+                        <!-- Mapa de Duitama (Simulación) -->
+                         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.223466184897!2d-73.03714652431777!3d5.824843930846176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4e13!4m0!3e0!5e0!3m2!1ses!2sco!4v1700000000000!5m2!1ses!2sco" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <p class="text-sm text-acento mt-3 font-semibold">¡Agenda tu cita antes de que se agoten los cupos!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TIENDA (SHOP) -->
+    <section id="tienda" class="py-20 bg-base border-t border-grafito">
+        <div class="mx-auto max-w-7xl px-6">
+            <header class="text-center mb-10">
+                <h2 class="section-title text-texto mx-auto">Tienda: Aftercare y Prints</h2>
+                <p class="mt-4 text-lg text-texto/70 font-body">Productos esenciales para la curación y arte en formato físico para tu colección.</p>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Producto 1: Aftercare Balm -->
+                <div class="bg-grafito rounded-xl p-6 text-center border border-acento/30 shadow-neon/10 hover:shadow-neon/40 transition">
+                    <img src="https://placehold.co/400x300/1E1E1E/00E0C7?text=Aftercare+Balm" alt="Bálsamo de curación profesional" class="w-full aspect-video object-cover rounded-lg mb-4"/>
+                    <h3 class="font-serif text-2xl text-acento">Bálsamo de Curación Pro</h3>
+                    <p class="text-texto/70 mb-4">Fórmula vegana con ingredientes naturales. Imprescindible para el post-cuidado.</p>
+                    <p class="text-texto text-2xl font-bold mb-4">$35.000 COP</p>
+                    <a href="[Link de compra del Bálsamo]" class="w-full bg-acento text-base font-bold py-3 rounded-lg shadow-xl hover:bg-acento/90 transition duration-300 uppercase transform hover:scale-[1.01] shadow-acento/40 inline-block">Comprar</a>
+                </div>
+                
+                <!-- Producto 2: Fine Art Print -->
+                <div class="bg-grafito rounded-xl p-6 text-center border border-acento/30 shadow-neon/10 hover:shadow-neon/40 transition">
+                    <img src="https://placehold.co/400x300/1E1E1E/00E0C7?text=Print+Edición+Limitada" alt="Print de diseño de tatuaje edición limitada" class="w-full aspect-video object-cover rounded-lg mb-4"/>
+                    <h3 class="font-serif text-2xl text-acento">Print: Diseño "Gárgola"</h3>
+                    <p class="text-texto/70 mb-4">Edición limitada (A3). Firmada y numerada. Ideal para estudio o coleccionistas.</p>
+                    <p class="text-texto text-2xl font-bold mb-4">$120.000 COP</p>
+                    <a href="[Link de compra del Print]" class="w-full bg-acento text-base font-bold py-3 rounded-lg shadow-xl hover:bg-acento/90 transition duration-300 uppercase transform hover:scale-[1.01] shadow-acento/40 inline-block">Comprar</a>
+                </div>
+
+                <!-- Producto 3: Crema Solar Post-Tatuaje -->
+                <div class="bg-grafito rounded-xl p-6 text-center border border-acento/30 shadow-neon/10 hover:shadow-neon/40 transition">
+                    <img src="https://placehold.co/400x300/1E1E1E/00E0C7?text=Protector+Solar+SPF50" alt="Protector solar específico para tatuajes" class="w-full aspect-video object-cover rounded-lg mb-4"/>
+                    <h3 class="font-serif text-2xl text-acento">Protector Solar SPF 50+</h3>
+                    <p class="text-texto/70 mb-4">Protección máxima para conservar la intensidad y el color del pigmento.</p>
+                    <p class="text-texto text-2xl font-bold mb-4">$45.000 COP</p>
+                    <a href="[Link de compra del Protector]" class="w-full bg-acento text-base font-bold py-3 rounded-lg shadow-xl hover:bg-acento/90 transition duration-300 uppercase transform hover:scale-[1.01] shadow-acento/40 inline-block">Comprar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER (Enlaces Rápidos + Ciudades) -->
+    <footer class="bg-grafito text-center py-10 border-t border-acento/30">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-wrap justify-center space-x-4 mb-4 text-sm font-body">
+                <a href="#proceso" class="text-texto/70 hover:text-acento transition">Proceso</a>
+                <a href="#agenda" class="text-texto/70 hover:text-acento transition">Reservas</a>
+                <a href="#tienda" class="text-texto/70 hover:text-acento transition">Tienda</a>
+                <a href="mailto:[Tu Email]" class="text-texto/70 hover:text-acento transition">Email</a>
+            </div>
+
+            <p class="text-acento text-xl font-serif mb-2">Bogotá | Duitama</p>
+
+            <p class="text-texto/50 text-xs">
+                © 2025 Carlos Torres Tattoo. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT DEL CALENDARIO Y FORMULARIO -->
+    <script>
+        const calendarGrid = document.getElementById("calendarGrid");
+        const calendarTitle = document.getElementById("calendarTitle");
+        const prevMonth = document.getElementById("prevMonth");
+        const nextMonth = document.getElementById("nextMonth");
+        const form = document.getElementById("form");
+        const submissionMessage = document.getElementById("submissionMessage");
+        
+        let currentDate = new Date();
+        let selectedDate = null;
+        
+        // Inicializa un objeto Date con la hora actual, luego establece la hora en 00:00:00.000
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        function renderCalendar(date) {
+            calendarGrid.innerHTML = "";
+            const year = date.getFullYear();
+            const month = date.getMonth();
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            
+            // Calcula el día de inicio (Lunes=0, Domingo=6)
+            const startDay = (firstDay.getDay() + 6) % 7; 
+            
+            calendarTitle.textContent = date.toLocaleString("es-ES", { month: "long", year: "numeric" }).toUpperCase();
+
+            // Rellena los días vacíos al inicio del mes
+            for (let i = 0; i < startDay; i++) {
+                const empty = document.createElement("div");
+                empty.className = "calendar-day disabled";
+                calendarGrid.appendChild(empty);
+            }
+
+            // Días del mes
+            for (let i = 1; i <= lastDay.getDate(); i++) {
+                const day = document.createElement("div");
+                day.textContent = i;
+                day.className = "calendar-day";
+
+                const currentDay = new Date(year, month, i);
+                currentDay.setHours(0, 0, 0, 0); // Establecer la hora a 0 para comparación
+
+                // Deshabilitar días pasados y fines de semana (Sábado=6, Domingo=0)
+                if (currentDay < today || currentDay.getDay() === 0 || currentDay.getDay() === 6) {
+                    day.classList.add("disabled");
+                } else {
+                    day.addEventListener("click", () => {
+                        document.querySelectorAll(".calendar-day").forEach(d => d.classList.remove("selected"));
+                        day.classList.add("selected");
+                        selectedDate = currentDay;
+                        submissionMessage.classList.add('hidden'); // Ocultar mensaje al seleccionar
+                    });
+                }
+                
+                // Marca el día seleccionado si corresponde
+                if (selectedDate && currentDay.getTime() === selectedDate.getTime()) {
+                    day.classList.add("selected");
+                }
+
+                calendarGrid.appendChild(day);
+            }
+        }
+
+        prevMonth.addEventListener("click", () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar(currentDate);
+        });
+        
+        nextMonth.addEventListener("click", () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar(currentDate);
+        });
+        
+        // Renderizado inicial
+        renderCalendar(currentDate);
+
+        // Lógica de Envío del Formulario
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            
+            // Obtener campos
+            const nombre = document.getElementById("nombre").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const hora = document.getElementById("hora").value.trim();
+            const detalle = document.getElementById("detalle").value.trim();
+            const estiloSel = document.getElementById("estiloSel");
+            const estilo = estiloSel.options[estiloSel.selectedIndex].value;
+
+            submissionMessage.className = 'hidden'; // Resetear mensaje
+
+            if (!selectedDate) {
+                submissionMessage.textContent = "¡Necesitas seleccionar una fecha disponible en el calendario!";
+                submissionMessage.className = 'text-center bg-acento/20 p-3 rounded-lg text-acento font-semibold mb-4 block';
+                return;
+            }
+            if (!estilo) {
+                submissionMessage.textContent = "Por favor, selecciona el estilo de tatuaje.";
+                submissionMessage.className = 'text-center bg-acento/20 p-3 rounded-lg text-acento font-semibold mb-4 block';
+                return;
+            }
+
+            const fechaStr = selectedDate.toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" });
+            const mensaje = `Hola Carlos, soy ${nombre} (${phone}). Quiero agendar mi tatuaje.\nFecha Preferida: ${fechaStr} a las ${hora}\nEstilo: ${estilo}\nDetalle de la Idea: ${detalle}\nEmail: ${email}`;
+            
+            // Abrir WhatsApp
+            const waNumber = phone.replace(/\s/g, '').replace(/\+/g, ''); // Limpiar el número de WhatsApp
+            const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, "_blank");
+
+            // Mostrar mensaje de éxito
+            submissionMessage.textContent = "¡Solicitud enviada! Abre WhatsApp para continuar la conversación y concretar tu cita.";
+            submissionMessage.className = 'text-center bg-green-600/30 text-green-400 font-semibold p-3 rounded-lg mb-4 block';
+            form.reset();
+            selectedDate = null; // Resetear la selección
+            renderCalendar(currentDate); // Volver a renderizar el calendario para limpiar la selección visual
+        });
+
+    </script>
+
+</body>
+</html>
